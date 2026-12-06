@@ -27,6 +27,7 @@ public class ClickEventConsumer {
                 clickEvent.getShortCode(),
                 clickEvent.getClickedAt(),
                 clickEvent.getSource(),
+                clickEvent.getMedium(),
                 clickEvent.getCampaign()
         );
 
@@ -36,7 +37,5 @@ public class ClickEventConsumer {
         } else {
             System.out.println("Duplicate event ignored: " + clickEvent.getEventId());
         }
-
-        System.out.println("Click event saved: " + clickEvent.getShortCode());
     }
 }

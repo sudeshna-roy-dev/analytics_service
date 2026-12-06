@@ -1,11 +1,7 @@
 
 package com.analytics.analytics_service.entity;
 
-import jakarta.persistence.Entity;
-import jakarta.persistence.Id;
-import jakarta.persistence.Table;
-import jakarta.persistence.Column;
-
+import jakarta.persistence.*;
 import java.time.Instant;
 import java.util.UUID;
 
@@ -27,6 +23,9 @@ public class ClickEventEntity {
     private String source;
 
     @Column(length = 255)
+    private String medium;
+
+    @Column(length = 255)
     private String campaign;
 
     public ClickEventEntity() {
@@ -34,11 +33,12 @@ public class ClickEventEntity {
 
     public ClickEventEntity(UUID eventId, String shortCode,
                             Instant clickedAt, String source,
-                            String campaign) {
+                            String medium, String campaign) {
         this.eventId = eventId;
         this.shortCode = shortCode;
         this.clickedAt = clickedAt;
         this.source = source;
+        this.medium = medium;
         this.campaign = campaign;
     }
 
@@ -72,6 +72,14 @@ public class ClickEventEntity {
 
     public void setSource(String source) {
         this.source = source;
+    }
+
+    public String getMedium() {
+        return medium;
+    }
+
+    public void setMedium(String medium) {
+        this.medium = medium;
     }
 
     public String getCampaign() {

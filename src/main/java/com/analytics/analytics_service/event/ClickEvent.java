@@ -10,6 +10,7 @@ public class ClickEvent {
     private String shortCode;
     private Instant clickedAt;
     private String source;
+    private String medium;
     private String campaign;
 
     public ClickEvent() {
@@ -45,6 +46,14 @@ public class ClickEvent {
 
     public void setSource(String source) {
         this.source = source;
+    }
+
+    public String getMedium() {
+        return medium;
+    }
+
+    public void setMedium(String medium) {
+        this.medium = medium;
     }
 
     public String getCampaign() {
