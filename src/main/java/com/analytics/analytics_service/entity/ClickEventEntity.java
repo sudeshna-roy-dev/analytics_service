@@ -6,7 +6,13 @@ import java.time.Instant;
 import java.util.UUID;
 
 @Entity
-@Table(name = "click_events")
+@Table(
+        name = "click_events",
+        indexes = {
+                @Index(name = "idx_click_short_code_clicked_at",
+                        columnList = "short_code, clicked_at")
+        }
+)
 public class ClickEventEntity {
 
     @Id
