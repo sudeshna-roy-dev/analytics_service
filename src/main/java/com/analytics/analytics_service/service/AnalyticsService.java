@@ -112,6 +112,12 @@ public class AnalyticsService {
             );
         }
 
+        if (startDate.equals(LocalDate.MAX)) {
+            throw new InvalidAnalyticsRequestException(
+                    "startDate is outside the supported range."
+            );
+        }
+
         if (endDate.equals(LocalDate.MAX)) {
             throw new InvalidAnalyticsRequestException(
                     "endDate is outside the supported range."

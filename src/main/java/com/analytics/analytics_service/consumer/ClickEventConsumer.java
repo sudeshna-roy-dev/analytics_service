@@ -1,11 +1,12 @@
-
 package com.analytics.analytics_service.consumer;
 
 import com.analytics.analytics_service.event.ClickEvent;
 import com.analytics.analytics_service.repository.ClickEventRepository;
+import lombok.extern.slf4j.Slf4j;
 import org.springframework.kafka.annotation.KafkaListener;
 import org.springframework.stereotype.Component;
 
+@Slf4j
 @Component
 public class ClickEventConsumer {
 
@@ -31,13 +32,9 @@ public class ClickEventConsumer {
         );
 
         if (inserted == 1) {
-            System.out.println(
-                    "Click event saved: " + clickEvent.getEventId()
-            );
+            log.info("Click event saved: {}", clickEvent.getEventId());
         } else {
-            System.out.println(
-                    "Duplicate event ignored: " + clickEvent.getEventId()
-            );
+            log.info("Duplicate event ignored: {}", clickEvent.getEventId());
         }
     }
 }

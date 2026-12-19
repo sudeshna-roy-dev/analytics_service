@@ -45,4 +45,12 @@ public class GlobalExceptionHandler {
                         "Invalid value for parameter: " + exception.getName()
                 ));
     }
+    @ExceptionHandler(Exception.class)
+    public ResponseEntity<Map<String, String>> handleUnexpectedException(
+            Exception exception) {
+
+        return ResponseEntity
+                .status(HttpStatus.INTERNAL_SERVER_ERROR)
+                .body(Map.of("error", "An unexpected error occurred."));
+    }
 }
